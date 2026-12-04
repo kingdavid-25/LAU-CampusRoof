@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123f32">
+    <meta name="description" content="Find student accommodation around LAUTECH, Ogbomoso. Browse rooms, compare prices and connect with landlords on LAU CampusRoof.">
+    <meta name="keywords" content="LAUTECH accommodation, Ogbomoso student housing, student rooms, CampusRoof">
+    <title>LAU CampusRoof | Find your home near LAUTECH</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="LAU%20CampusRoof.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg site-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+                <span class="brand-icon">⌂</span>
+                <span>LAU <strong>CampusRoof</strong></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#campusRoofNav" aria-controls="campusRoofNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="campusRoofNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#properties">Properties</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-success btn-sm" id="favoritesButton" type="button">♡ Favourites <span id="favoriteCount">0</span></button>
+                    </li>
+                    <li class="nav-item" id="signInItem">
+                        <button class="btn btn-outline-success btn-sm" id="signInButton" type="button" data-bs-toggle="modal" data-bs-target="#authModal">Sign in</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-success btn-sm" id="addPropertyButton" type="button">+ List a place</button>
+                    </li>
+                    <li class="nav-item d-none" id="signOutItem">
+                        <button class="btn btn-outline-secondary btn-sm" id="signOutButton" type="button">Sign out</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main id="home">
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 hero-copy">
+                        <div id="userStatus" class="hero-welcome" aria-live="polite" hidden>
+                            <span class="hero-welcome-icon">✓</span>
+                            <span class="hero-welcome-copy">
+                                <span class="hero-welcome-label">Signed in to CampusRoof</span>
+                                <strong id="welcomeName"></strong>
+                                <span id="welcomeEmail" class="hero-welcome-email"></span>
+                            </span>
+                        </div>
+
+                        <p class="hero-eyebrow">⌂ STUDENT LIVING, MADE EASIER</p>
+                        <h1 id="hero-title">Find a place to call <span>home.</span></h1>
+                        <p class="hero-description">Discover student accommodation around Ladoke Akintola University of Technology, Ogbomoso. Compare spaces, explore locations and connect with landlords.</p>
+
+                        <div class="hero-actions">
+                            <a class="btn btn-success btn-lg hero-primary" href="#properties">Explore properties <span>→</span></a>
+                            <button class="hero-secondary" type="button" data-open-property>List your property</button>
+                        </div>
+
+                        <div class="hero-trust-row">
+                            <span>✓ Student-focused</span>
+                            <span>✓ Local listings</span>
+                            <span>✓ Direct enquiries</span>
+                        </div>
+                        <p id="weatherStatus" class="weather-status" role="status" aria-live="polite">Checking Ogbomoso weather…</p>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="hero-illustration" aria-hidden="true">
+                            <div class="hero-sun"></div>
+                            <div class="hero-cloud hero-cloud-one"></div>
+                            <div class="hero-cloud hero-cloud-two"></div>
+                            <div class="hero-building">
+                                <div class="building-roof"></div>
+                                <div class="building-body">
+                                    <div class="building-window window-left"></div>
+                                    <div class="building-window window-right"></div>
+                                    <div class="building-door"></div>
+                                </div>
+                            </div>
+                            <div class="hero-ground"></div>
+                            <div class="hero-float-card">
+                                <span class="float-icon">⌂</span>
+                                <span><strong>Your next chapter starts here</strong><small>Find a space that feels like home</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-stats-section">
+            <div class="container quick-stats">
+                <div><strong id="totalListingsStat">0</strong><span>Listed properties</span></div>
+                <div><strong id="totalOwnersStat">0</strong><span>Property owners</span></div>
+                <div><strong>LAUTECH</strong><span>Our student community</span></div>
+            </div>
+        </section>
+
+        <section id="dashboardSection" class="dashboard-section" hidden>
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">Your workspace</p>
+                        <h2>Landlord dashboard</h2>
+                        <p class="section-description">Keep track of the properties you have listed on CampusRoof.</p>
+                    </div>
+                    <button class="btn btn-success" type="button" data-open-property>+ Add property</button>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="dashboard-card"><span>YOUR LISTINGS</span><strong id="myListingCount">0</strong><small>Properties published by you</small></article>
+                    <article class="dashboard-card"><span>FAVOURITES</span><strong id="dashboardFavoriteCount">0</strong><small>Saved on this browser</small></article>
+                    <article class="dashboard-card"><span>AVERAGE PRICE</span><strong id="myAveragePrice">₦0</strong><small>Across your listings</small></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="properties" class="properties-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">FIND YOUR NEXT SPACE</p>
+                        <h2>Explore student spaces</h2>
+                        <p class="section-description">Browse accommodation shared around LAUTECH and Ogbomoso.</p>
+                    </div>
+                    <span id="resultCount" class="result-count">Loading listings…</span>
+                </div>
+
+                <div class="filter-panel">
+                    <label class="filter-field location-filter" for="locationSearch">Search by location
+                        <input id="locationSearch" type="search" class="form-control" maxlength="120" placeholder="e.g. Under G, Stadium area">
+                    </label>
+                    <label class="filter-field" for="priceFilter">Maximum price (₦)
+                        <input id="priceFilter" type="number" class="form-control" min="1" placeholder="Any price">
+                    </label>
+                    <label class="filter-field" for="bedroomFilter">Bedrooms
+                        <select id="bedroomFilter" class="form-select">
+                            <option value="">Any number</option>
+                            <option value="1">1 bedroom</option>
+                            <option value="2">2 bedrooms</option>
+                            <option value="3">3 bedrooms</option>
+                            <option value="4">4+ bedrooms</option>
+                        </select>
+                    </label>
+                    <label class="filter-field" for="sortFilter">Sort by
+                        <select id="sortFilter" class="form-select">
+                            <option value="newest">Newest first</option>
+                            <option value="price-low">Price: low to high</option>
+                            <option value="price-high">Price: high to low</option>
+                        </select>
+                    </label>
+                    <button id="clearFilters" class="btn btn-outline-secondary" type="button">Clear filters</button>
+                </div>
+
+                <div class="listing-toolbar">
+                    <span id="listingViewLabel">All properties</span>
+                    <button id="showAllListings" class="text-button" type="button" hidden>Show all properties</button>
+                </div>
+
+                <div id="appMessage" class="app-message" role="status" aria-live="polite" hidden></div>
+                <div id="propertyGrid" class="property-grid" aria-live="polite"></div>
+
+                <div id="emptyState" class="empty-state" hidden>
+                    <div class="empty-icon">⌂</div>
+                    <h3 id="emptyTitle">No listings yet</h3>
+                    <p id="emptyDescription">Be the first to share a student-friendly place.</p>
+                    <button class="btn btn-success" type="button" data-open-property>List a place</button>
+                </div>
+
+                <div id="pagination" class="pagination-controls" hidden>
+                    <button id="previousPage" class="btn btn-outline-success" type="button">← Previous</button>
+                    <span id="pageIndicator"></span>
+                    <button id="nextPage" class="btn btn-outline-success" type="button">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="recentSection" class="recent-section" hidden>
+            <div class="container">
+                <div class="section-heading">
+                    <div><p class="section-eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2></div>
+                </div>
+                <div id="recentGrid" class="property-grid"></div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-section">
+            <div class="container">
+                <div class="section-heading section-heading-centered">
+                    <div><p class="section-eyebrow">SIMPLE FROM START TO FINISH</p><h2>Your next place, in three steps</h2><p class="section-description">A simpler way to find your next student home.</p></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4"><article class="step-card"><span class="step-number">01</span><h3>Browse</h3><p>Explore accommodation shared for students around campus.</p></article></div>
+                    <div class="col-md-4"><article class="step-card"><span class="step-number">02</span><h3>Compare</h3><p>Review prices, locations, bedrooms and property photos.</p></article></div>
+                    <div class="col-md-4"><article class="step-card"><span class="step-number">03</span><h3>Connect</h3><p>Contact the landlord to ask questions and arrange a viewing.</p></article></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="safety-section">
+            <div class="container safety-panel">
+                <div class="safety-icon">⚠</div>
+                <div>
+                    <p class="section-eyebrow">STAY SAFE WHILE SEARCHING</p>
+                    <h2>Verify before you pay.</h2>
+                    <ul class="safety-list">
+                        <li>View the property and confirm who is authorized to rent it.</li>
+                        <li>Do not send money before verifying the property and agreeing on written terms.</li>
+                        <li>Never share your password, verification link or one-time security code.</li>
+                        <li>Report suspicious or misleading listings to the CampusRoof team.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-panel">
+                    <div><p class="about-eyebrow">MADE FOR STUDENT LIFE</p><h2>A little less searching. A little more settling in.</h2><p>CampusRoof brings student accommodation details together in one place, helping LAUTECH students discover spaces around Ogbomoso.</p></div>
+                    <button class="btn btn-light about-button" type="button" data-open-property>List your property →</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div><a class="footer-brand" href="#home">⌂ LAU CampusRoof</a><p>Find your home away from campus.</p></div>
+            <p id="copyright"></p>
+            <a href="#home">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <!-- Authentication modal -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content app-modal">
+                <div class="modal-header"><div><p class="section-eyebrow mb-1">CAMPUSROOF ACCOUNT</p><h2 class="modal-title" id="authModalTitle">Sign in</h2></div><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body">
+                    <div class="auth-switch"><button class="auth-mode active" type="button" data-auth-mode="login">Sign in</button><button class="auth-mode" type="button" data-auth-mode="register">Create account</button></div>
+                    <form id="authForm" class="app-form">
+                        <label id="nameField" class="form-label" for="displayName" hidden>Name<input id="displayName" class="form-control" type="text" maxlength="80" autocomplete="name"></label>
+                        <label class="form-label" for="authEmail">Email address<input id="authEmail" class="form-control" type="email" maxlength="254" autocomplete="email" required></label>
+                        <label class="form-label" for="authPassword">Password<input id="authPassword" class="form-control" type="password" minlength="12" maxlength="128" autocomplete="current-password" required><small class="form-hint">Use a strong, unique password.</small></label>
+                        <button id="resetPasswordButton" class="text-button" type="button">Forgot password?</button>
+                        <p id="authError" class="form-error" role="alert" hidden></p>
+                        <button id="authSubmit" class="btn btn-success w-100" type="submit">Sign in</button>
+                    </form>
+                    <p class="privacy-note">Your account is managed by Firebase Authentication.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/edit property modal -->
+    <div class="modal fade" id="propertyModal" tabindex="-1" aria-labelledby="propertyModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content app-modal">
+                <div class="modal-header"><div><p class="section-eyebrow mb-1">SHARE A STUDENT SPACE</p><h2 class="modal-title" id="propertyModalTitle">List a property</h2></div><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body">
+                    <form id="propertyForm" class="app-form form-grid">
+                        <label class="form-label" for="propertyTitle">Property title<input id="propertyTitle" class="form-control" type="text" minlength="3" maxlength="100" required></label>
+                        <label class="form-label" for="propertyLocation">Location<input id="propertyLocation" class="form-control" type="text" minlength="2" maxlength="120" required></label>
+                        <label class="form-label" for="propertyPrice">Price (₦)<input id="propertyPrice" class="form-control" type="number" min="1" max="1000000000" required></label>
+                        <label class="form-label" for="propertyBedrooms">Bedrooms<input id="propertyBedrooms" class="form-control" type="number" min="1" max="20" required></label>
+                        <label class="form-label" for="propertyPhone">WhatsApp / phone number (optional)<input id="propertyPhone" class="form-control" type="tel" maxlength="20" placeholder="e.g. 08012345678"></label>
+                        <label class="form-label full-field" for="propertyImages">Property photos (up to 5)<input id="propertyImages" class="form-control" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="form-hint">Maximum 5 photos, 5 MB each. Clear photos help students assess your property.</small></label>
+                        <div id="imagePreview" class="image-preview full-field"></div>
+                        <label class="form-label full-field" for="propertyDescription">Description<textarea id="propertyDescription" class="form-control" rows="4" minlength="10" maxlength="1500" required></textarea></label>
+                        <p id="propertyError" class="form-error full-field" role="alert" hidden></p>
+                        <div class="full-field form-actions"><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button id="savePropertyButton" class="btn btn-success" type="submit">Publish property</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property details -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content app-modal">
+                <div id="detailsGallery" class="details-gallery"><div class="details-art">⌂</div></div>
+                <div class="modal-header"><div><p id="detailsLocation" class="section-eyebrow mb-1"></p><h2 class="modal-title" id="detailsTitle"></h2></div><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body">
+                    <p id="detailsMeta" class="details-meta"></p>
+                    <p id="detailsDescription" class="details-description"></p>
+                    <p id="detailsOwner" class="property-owner"></p>
+                    <div class="contact-actions">
+                        <a id="contactLandlord" class="btn btn-success" href="#">Email landlord</a>
+                        <a id="whatsappLandlord" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp landlord</a>
+                        <button id="reportListingButton" class="btn btn-outline-danger" type="button">Report listing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="LAU%20CampusRoof.js"></script>
+</body>
+</html>
